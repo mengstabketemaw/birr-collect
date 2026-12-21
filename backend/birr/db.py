@@ -10,6 +10,8 @@ from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from psycopg_pool import ConnectionPool
 
+from .clock import Clock
+
 MIGRATIONS = Path(__file__).resolve().parents[2] / "db" / "migrations"
 
 
@@ -39,7 +41,8 @@ class Conn:
 
 
 class Database:
-    def __init__(self, url: str, max_size: int = 5):
+    def __init__(self, url: str, max_size: int = 5, clock: Clock | None = None):
+        self.clock = clock or Clock()
         self.pool = ConnectionPool(
             url, min_size=1, max_size=max_size, open=True,
             kwargs={"row_factory": dict_row, "options": "-c search_path=birr"},
@@ -50,6 +53,8 @@ class Database:
         with self.pool.connection() as raw, raw.transaction():
             if business_id is not None:
                 raw.execute("select set_config('app.business_id', %s, true)", [str(business_id)])
+            if stamp := self.clock.stamp():
+                raw.execute("select set_config('app.now', %s, true)", [stamp.isoformat()])
             yield Conn(raw, business_id)
 
     def close(self):

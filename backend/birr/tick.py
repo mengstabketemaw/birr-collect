@@ -19,7 +19,7 @@ def tick(app) -> dict:
     out = {}
     for b in ids:
         done = {}
-        for name, job in (("links", payments.check_links), ("promises", _promises), ("risk", _risk), ("reminders", _reminders),
+        for name, job in (("links", payments.check_links), ("mail", _mail), ("promises", _promises), ("risk", _risk), ("reminders", _reminders),
                           ("brief", _brief), ("sent", outbox.flush)):
             try:
                 done[name] = job(app, b)
@@ -32,6 +32,19 @@ def tick(app) -> dict:
 
 def _once_a_day(c, job: str, day) -> bool:
     return bool(c.run("insert into job_runs (business_id, job, ran_on) values (%s,%s,%s) on conflict do nothing", c.business_id, job, day))
+
+
+def _mail(app, b: UUID) -> int:
+    """Replies by email, from addresses that belong to a customer. Everything else is left alone."""
+    n = 0
+    for m in app.mailer.unread():
+        with app.db.tx(b) as c:
+            who = c.q("select id from customers where lower(email) = %s", m.sender)
+            if len(who) != 1 or not m.text or not c.run("insert into owner_flags (business_id, key) values (%s,%s) on conflict do nothing", b, f"mail:{m.id}"):
+                continue
+        agent.on_customer_message(app, b, who[0]["id"], m.text, "email")
+        n += 1
+    return n
 
 
 def _promises(app, b: UUID) -> int:

@@ -52,3 +52,8 @@ def test_forecast_weeks():
 def test_chance_is_learned():
     c = forecast.learned_chance([("high", False)] * 10)
     assert c["high"] == 0.25 and c["low"] == 0.95
+
+
+def test_kept_promises_are_counted_not_averaged():
+    h = risk.History([], [("kept", T - timedelta(days=60)), ("partly_kept", T - timedelta(days=40))])
+    assert "Kept 1 of 2 promises, 1 in part" in risk.score(h, T).reasons

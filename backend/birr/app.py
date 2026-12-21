@@ -25,10 +25,11 @@ class App:
 
     @classmethod
     def build(cls, s: Settings, clock: Clock | None = None) -> "App":
-        db = Database(s.database_url)
+        clock = clock or Clock()
+        db = Database(s.database_url, clock=clock)
         google = (s.google_client_id, s.google_client_secret, s.google_refresh_token)
         return cls(
-            settings=s, db=db, clock=clock or Clock(),
+            settings=s, db=db, clock=clock,
             messenger=TelegramMessenger(s.telegram_bot_token) if s.messenger == "telegram" else FakeMessenger(),
             mailer=GmailMailer(*google, sender=s.gmail_sender) if s.mailer == "gmail" else FakeMailer(),
             calendar=GoogleCalendar(*google) if s.calendar == "google" else FakeCalendar(),

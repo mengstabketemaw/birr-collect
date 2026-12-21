@@ -8,6 +8,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 
 from . import telegram
+from .demo_photo import invoice_png
 from . import tick as ticks
 
 _ids = count(int(time() * 1000))
@@ -17,6 +18,7 @@ class Say(BaseModel):
     chat_id: int
     text: str | None = None
     button: str | None = None
+    photo: list[str] | None = None  # the words on a pretend photo
 
 
 class SetClock(BaseModel):
@@ -45,6 +47,9 @@ def dev_routes(api: FastAPI, app) -> None:
             update["callback_query"] = {"id": "dev", "data": x.button, "message": {"chat": {"id": x.chat_id}}}
         else:
             update["message"] = {"chat": {"id": x.chat_id, "type": "private"}, "text": x.text or ""}
+            if x.photo:
+                app.messenger.files["dev"] = (invoice_png(x.photo), "image/png")
+                update["message"]["photo"] = [{"file_id": "dev"}]
         return {"result": telegram.handle(app, update)}
 
     @api.post("/dev/clock")

@@ -12,6 +12,10 @@ end $$;
 create schema if not exists birr;
 set search_path = birr;
 
+-- The time records are stamped with. Only a frozen clock (tests, the demo) sets app.now.
+create function app_now() returns timestamptz language sql stable as
+$$ select coalesce(nullif(current_setting('app.now', true), '')::timestamptz, now()) $$;
+
 create function current_business() returns uuid language sql stable as
 $$ select nullif(current_setting('app.business_id', true), '')::uuid $$;
 
@@ -26,7 +30,7 @@ create table businesses (
   finco_enabled boolean not null default true,
   owner_state   jsonb not null default '{}',  -- e.g. {"editing": "<approval id>"}
   next_invoice_no integer not null default 1001,
-  created_at    timestamptz not null default now()
+  created_at    timestamptz not null default app_now()
 );
 
 create table policy (
@@ -62,7 +66,7 @@ create table customers (
   risk_reasons jsonb not null default '["New customer"]',
   risk_updated_at timestamptz,
   opted_out boolean not null default false,
-  created_at timestamptz not null default now(),
+  created_at timestamptz not null default app_now(),
   unique (business_id, id)
 );
 create unique index customers_chat on customers (telegram_chat_id) where telegram_chat_id is not null;
@@ -75,7 +79,7 @@ create table customer_aliases (
   value text not null,
   source text not null check (source in ('owner','payment','seed')),
   learned_from uuid,                         -- the payment that taught it; undoing that forgets it
-  created_at timestamptz not null default now(),
+  created_at timestamptz not null default app_now(),
   unique (customer_id, kind, value),
   foreign key (business_id, customer_id) references customers (business_id, id) on delete cascade
 );
@@ -87,7 +91,7 @@ create table approvals (
   customer_id uuid,
   payload jsonb not null,
   status text not null default 'pending' check (status in ('pending','approved','declined','superseded')),
-  created_at timestamptz not null default now(),
+  created_at timestamptz not null default app_now(),
   decided_at timestamptz,
   unique (business_id, id),
   check ((status = 'pending') = (decided_at is null)),
@@ -111,7 +115,7 @@ create table invoices (
   dispute_reason text,
   ladder_bump integer not null default 0,    -- +1 per broken promise
   source text not null default 'form' check (source in ('form','photo','sheet','text','seed')),
-  created_at timestamptz not null default now(),
+  created_at timestamptz not null default app_now(),
   unique (business_id, code),
   unique (business_id, id),
   check (status = 'void' or (status = 'paid') = (balance = 0)),
@@ -127,7 +131,7 @@ create table invoice_adjustments (
   amount bigint not null check (amount > 0),
   approval_id uuid not null unique,
   reason text,
-  created_at timestamptz not null default now(),
+  created_at timestamptz not null default app_now(),
   foreign key (business_id, invoice_id) references invoices (business_id, id),
   foreign key (business_id, approval_id) references approvals (business_id, id)
 );
@@ -138,7 +142,7 @@ create table payment_plans (
   invoice_id uuid not null,
   approval_id uuid not null unique,         -- a plan exists only once approved
   status text not null default 'active' check (status in ('active','completed','cancelled')),
-  created_at timestamptz not null default now(),
+  created_at timestamptz not null default app_now(),
   unique (business_id, id),
   foreign key (business_id, invoice_id) references invoices (business_id, id),
   foreign key (business_id, approval_id) references approvals (business_id, id)
@@ -171,7 +175,7 @@ create table promises (
   promised_on date not null,
   status text not null default 'open' check (status in ('open','kept','partly_kept','broken','replaced')),
   paid_amount bigint not null default 0,
-  created_at timestamptz not null default now(),
+  created_at timestamptz not null default app_now(),
   checked_at timestamptz,
   foreign key (business_id, customer_id) references customers (business_id, id),
   foreign key (business_id, invoice_id) references invoices (business_id, id)
@@ -191,7 +195,7 @@ create table payment_links (
   status text not null default 'active' check (status in ('active','paid','cancelled')),
   opened_at timestamptz,
   last_checked_at timestamptz,
-  created_at timestamptz not null default now(),
+  created_at timestamptz not null default app_now(),
   unique (provider, provider_ref),
   foreign key (business_id, invoice_id) references invoices (business_id, id),
   foreign key (invoice_id, installment_id) references installments (invoice_id, id)
@@ -214,7 +218,7 @@ create table payment_events (
     check (status in ('received','applied','review','not_customer','own_transfer','undone')),
   -- Maintained by trigger; the rest is customer credit.
   allocated bigint not null default 0 check (allocated >= 0 and allocated <= amount),
-  created_at timestamptz not null default now(),
+  created_at timestamptz not null default app_now(),
   unique (business_id, id),
   unique (business_id, source, external_id),
   check (status = 'applied' or allocated = 0),
@@ -229,7 +233,7 @@ create table allocations (
   invoice_id uuid not null,
   installment_id uuid,
   amount bigint not null check (amount > 0),
-  created_at timestamptz not null default now(),
+  created_at timestamptz not null default app_now(),
   undone_at timestamptz,
   foreign key (business_id, payment_event_id) references payment_events (business_id, id),
   foreign key (business_id, invoice_id) references invoices (business_id, id),
@@ -247,7 +251,7 @@ create table match_reviews (
   status text not null default 'open' check (status in ('open','answered','superseded')),
   answer jsonb,
   answered_by text,
-  created_at timestamptz not null default now(),
+  created_at timestamptz not null default app_now(),
   answered_at timestamptz,
   foreign key (business_id, payment_event_id) references payment_events (business_id, id)
 );
@@ -270,7 +274,7 @@ create table interactions (
   status_reason text,
   extra_facts jsonb not null default '{}',   -- figures it may contain besides the ledger's (see facts.py)
   attempts integer not null default 0,
-  created_at timestamptz not null default now(),
+  created_at timestamptz not null default app_now(),
   sent_at timestamptz,
   foreign key (business_id, customer_id) references customers (business_id, id)
 );
@@ -290,7 +294,7 @@ create table reminder_steps (
 create table owner_flags (                   -- "call them" notices already raised
   business_id uuid not null references businesses on delete cascade,
   key text not null,
-  created_at timestamptz not null default now(),
+  created_at timestamptz not null default app_now(),
   primary key (business_id, key)
 );
 
@@ -303,7 +307,7 @@ create table job_runs (
 
 create table telegram_updates (
   update_id bigint primary key,
-  received_at timestamptz not null default now()
+  received_at timestamptz not null default app_now()
 );
 
 create table agent_actions (
@@ -319,7 +323,7 @@ create table agent_actions (
   input jsonb not null,
   output jsonb not null,
   approval_id uuid,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default app_now()
 );
 create index agent_actions_customer on agent_actions (customer_id, id desc);
 
@@ -342,7 +346,7 @@ begin
   if new.status <> 'void' then
     new.status := case when new.balance = 0 then 'paid' else 'open' end;
   end if;
-  if new.balance = 0 then new.paid_at := coalesce(new.paid_at, now()); else new.paid_at := null; end if;
+  if new.balance = 0 then new.paid_at := coalesce(new.paid_at, app_now()); else new.paid_at := null; end if;
   return new;
 end $$;
 create trigger invoice_balance before insert or update on invoices
@@ -352,7 +356,7 @@ create function installment_balance() returns trigger language plpgsql set searc
 begin
   new.balance := new.amount
     - coalesce((select sum(amount) from allocations where installment_id = new.id and undone_at is null), 0);
-  if new.balance = 0 then new.paid_at := coalesce(new.paid_at, now()); else new.paid_at := null; end if;
+  if new.balance = 0 then new.paid_at := coalesce(new.paid_at, app_now()); else new.paid_at := null; end if;
   return new;
 end $$;
 create trigger installment_balance before insert or update on installments

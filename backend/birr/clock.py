@@ -1,6 +1,7 @@
 """Time in Addis Ababa. Tests and the demo can freeze it."""
 
 from datetime import date, datetime, time, timedelta
+from time import monotonic
 from zoneinfo import ZoneInfo
 
 ADDIS = ZoneInfo("Africa/Addis_Ababa")
@@ -8,7 +9,7 @@ ADDIS = ZoneInfo("Africa/Addis_Ababa")
 
 class Clock:
     def __init__(self, frozen: datetime | None = None):
-        self.frozen = frozen
+        self.set(frozen)
 
     def now(self) -> datetime:
         return (self.frozen or datetime.now(ADDIS)).astimezone(ADDIS)
@@ -19,7 +20,11 @@ class Clock:
     def set(self, when: datetime | None) -> None:
         if when is not None and when.tzinfo is None:
             when = when.replace(tzinfo=ADDIS)
-        self.frozen = when
+        self.frozen, self._since = when, monotonic()
+
+    def stamp(self) -> datetime | None:
+        """For records made while frozen: still in the order they happened."""
+        return self.frozen and self.frozen + timedelta(seconds=monotonic() - self._since)
 
 
 def at(day: date, hour: int, minute: int = 0) -> datetime:

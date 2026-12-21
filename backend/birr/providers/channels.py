@@ -1,9 +1,12 @@
 """Telegram, Gmail and Google Calendar, each with a fake that only remembers."""
 
 import base64
+import re
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
+from email import message_from_bytes, policy
 from email.message import EmailMessage
+from email.utils import parseaddr
 
 import httpx
 
@@ -71,8 +74,29 @@ class TelegramMessenger:
 
 
 @dataclass
+class Mail:
+    id: str
+    sender: str  # the bare address
+    text: str
+
+
+def new_text(body: str) -> str:
+    """The reply without the quoted message under it."""
+    lines = []
+    for line in body.splitlines():
+        if line.startswith(">") or re.match(r"\s*(On .+wrote:|-{2,} ?Original Message|From: )", line):
+            break
+        lines.append(line)
+    return "\n".join(lines).strip()
+
+
+@dataclass
 class FakeMailer:
     sent: list[Sent] = field(default_factory=list)
+    inbox: list["Mail"] = field(default_factory=list)
+
+    def unread(self) -> list["Mail"]:
+        return self.inbox
 
     def send(self, to: str, subject: str, text: str) -> None:
         self.sent.append(Sent(to, text, subject=subject))
@@ -91,11 +115,13 @@ class _Google:
         self._creds = {"client_id": client_id, "client_secret": client_secret, "refresh_token": refresh_token}
         self._http = httpx.Client(timeout=20)
 
-    def _post(self, url: str, body: dict) -> None:
+    def _auth(self) -> dict:
         t = self._http.post("https://oauth2.googleapis.com/token", data={**self._creds, "grant_type": "refresh_token"})
         t.raise_for_status()
-        r = self._http.post(url, json=body, headers={"Authorization": f"Bearer {t.json()['access_token']}"})
-        r.raise_for_status()
+        return {"Authorization": f"Bearer {t.json()['access_token']}"}
+
+    def _post(self, url: str, body: dict) -> None:
+        self._http.post(url, json=body, headers=self._auth()).raise_for_status()
 
 
 class GmailMailer(_Google):
@@ -109,6 +135,20 @@ class GmailMailer(_Google):
         m.set_content(text)
         self._post("https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
                    {"raw": base64.urlsafe_b64encode(m.as_bytes()).decode()})
+
+    def unread(self) -> list[Mail]:
+        """Recent unread mail. Nothing in the mailbox is changed; the caller remembers what it handled."""
+        base, auth, out = "https://gmail.googleapis.com/gmail/v1/users/me/messages", self._auth(), []
+        found = self._http.get(base, params={"q": "is:unread in:inbox newer_than:2d", "maxResults": 25}, headers=auth)
+        found.raise_for_status()
+        for m in found.json().get("messages", []):
+            r = self._http.get(f"{base}/{m['id']}", params={"format": "raw"}, headers=auth)
+            r.raise_for_status()
+            msg = message_from_bytes(base64.urlsafe_b64decode(r.json()["raw"] + "=="), policy=policy.default)
+            part = msg.get_body(preferencelist=("plain",))
+            if part:
+                out.append(Mail(m["id"], parseaddr(str(msg["From"]))[1].lower(), new_text(part.get_content())))
+        return out
 
 
 class GoogleCalendar(_Google):

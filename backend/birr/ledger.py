@@ -91,7 +91,7 @@ def undo(c, event_id: UUID) -> dict:
     event = c.one("select * from payment_events where id = %s for update", event_id)
     if event is None or event["status"] != "applied":
         raise LedgerError("only an applied payment can be undone")
-    rows = c.q("""update allocations set undone_at = now() where payment_event_id = %s and undone_at is null
+    rows = c.q("""update allocations set undone_at = app_now() where payment_event_id = %s and undone_at is null
                   returning invoice_id, amount""", event_id)
     c.run("update payment_events set status = 'undone', customer_id = null where id = %s", event_id)
     invoices = list({r["invoice_id"] for r in rows})

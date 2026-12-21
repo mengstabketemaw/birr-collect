@@ -1,9 +1,12 @@
 """The money rules, and that the database itself holds them."""
 
+from datetime import date
+
 import psycopg
 import pytest
 
 from birr import ledger
+from birr.clock import ADDIS, at
 
 
 def pay(w, cid, birr, first=None):
@@ -84,3 +87,16 @@ def test_other_businesses_are_invisible(w):
         assert c.q("select * from invoices") == [] and c.q("select * from customers") == []
     with w.app.db.tx() as c:
         assert c.q("select * from invoices") == []
+
+
+def test_records_follow_a_frozen_clock_in_order(w):
+    w.app.clock.set(at(date(2027, 1, 5), 11))
+    with w.tx() as c:
+        first = c.val("select app_now()")
+    with w.tx() as c:
+        second = c.val("select app_now()")
+    assert first < second
+    assert first.astimezone(ADDIS).date() == date(2027, 1, 5)
+    w.app.clock.set(None)
+    with w.tx() as c:
+        assert c.val("select app_now() = now()")

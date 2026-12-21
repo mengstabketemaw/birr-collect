@@ -47,8 +47,10 @@ def score(h: History, today: date) -> Risk:
     broken = sum(s == "broken" and d > today - timedelta(days=30) for s, d in h.promises)
     parts.append((BROKEN * min(broken / 2, 1), f"Broke {broken} promise{'s' * (broken != 1)} in the last 30 days"))
     if h.promises:
-        kept = sum({"kept": 1, "partly_kept": 0.5}.get(s, 0) for s, _ in h.promises) / len(h.promises)
-        parts.append((KEPT * (1 - kept), f"Kept {kept:.0%} of {len(h.promises)} promises"))
+        full, part = (sum(s == want for s, _ in h.promises) for want in ("kept", "partly_kept"))
+        partly = f", {part} in part" if part else ""
+        parts.append((KEPT * (1 - (full + part / 2) / len(h.promises)),
+                      f"Kept {full} of {len(h.promises)} promise{'s' * (len(h.promises) != 1)}{partly}"))
 
     owed = sum(i.balance for i in overdue)
     usual = _usual_balance(h.invoices, since, today)
@@ -64,6 +66,10 @@ def score(h: History, today: date) -> Risk:
         total = max(total, 50)  # nothing good is known yet: at least medium
     band = "high" if total >= HIGH_FROM else "medium" if total >= MEDIUM_FROM else "low"
     top = [text for points, text in sorted(parts, key=lambda p: -p[0]) if points >= 1][:2]
+    if len(top) == 2 and all(t.startswith(("Broke", "Kept")) for t in top):
+        # The same news twice: say the next thing instead, if there is one.
+        rest = [text for points, text in sorted(parts, key=lambda p: -p[0]) if points >= 1 and text not in top]
+        top = [next(t for t in top if t.startswith("Broke")), *rest[:1]]
     if not top:
         top = ["Pays on time"] + (["Keeps promises"] if h.promises else [])
     return Risk(total, band, top)

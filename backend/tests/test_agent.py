@@ -271,3 +271,15 @@ def test_customer_cannot_press_owner_buttons(w):
 
 def test_clock_helper():
     assert when("2026-12-21T10:00").utcoffset().total_seconds() == 3 * 3600
+
+
+def test_email_replies_are_read_once(w):
+    from birr.providers.channels import Mail, new_text
+    u = w.customer(chat=False, email="Abebe@shop.et")
+    w.invoice(u, 1000)
+    w.app.mailer.inbox = [Mail("m1", "abebe@shop.et", "I will pay on Friday"), Mail("m2", "stranger@x.et", "I will pay on Friday")]
+    w.tick()
+    w.tick()
+    assert len(w.all("select * from promises")) == 1
+    assert sum("Noted" in m.text for m in w.app.mailer.sent) == 1
+    assert new_text("ok, Friday\n\nOn Mon, 21 Dec 2026 Supply wrote:\n> pay now") == "ok, Friday"

@@ -1,10 +1,13 @@
-"""Made-up demo data: python -m birr.seed <admin database url>
+"""Made-up demo data: python -m birr.seed <admin database url> [--real-telegram]
+
+--real-telegram leaves everyone's chat empty: people join by sending the bot
+/start and their code, which this prints.
 
 Refuses to run on a database that already has a business.
 """
 
 import sys
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 from uuid import UUID
 
 import psycopg
@@ -17,7 +20,7 @@ OWNER_CHAT = 9001
 
 # name, contact, phone, language, chat, [(birr, issued days ago, due days ago, paid days after due or None)], [promise outcomes, days ago]
 CUSTOMERS = [
-    ("Selam Mini Market", "Selamawit Haile", "0911448470", "am", 1001, [(8200, 80, 60, 0), (6400, 55, 40, -1), (7100, 35, 20, 1), (10000, 14, 0, None)], [("kept", 40)]),
+    ("Selam Mini Market", "Selamawit Haile", "0911448470", "am", 1001, [(8200, 80, 60, 0), (6400, 55, 40, -1), (7100, 35, 20, 1)], [("kept", 40)]),
     ("Abebe Kebede Store", "Abebe Kebede", "0911223245", "am-latn", 1002, [(5600, 85, 70, 3), (5200, 50, 35, 5), (6000, 12, -3, None)], [("kept", 32), ("partly_kept", 60)]),
     ("Bole Fresh Restaurant", "Dawit Tadesse", "0922112771", "en", 1003, [(12000, 88, 74, 12), (9000, 60, 45, 16), (15000, 40, 12, None), (4000, 9, -5, None)], [("broken", 9), ("broken", 20)]),
     ("Hana Suk", "Hana Bekele", "0933553414", "am", 1004, [(3000, 70, 55, 0), (3500, 40, 26, 0), (3000, 10, -4, None)], []),
@@ -26,18 +29,18 @@ CUSTOMERS = [
 ]
 
 
-def seed(c, now: datetime) -> UUID:
+def seed(c, now: datetime, chats: bool = True) -> UUID:
     today = now.astimezone(ADDIS).date()
     c.execute("set search_path = birr")
     if c.execute("select 1 from businesses").fetchone():
         raise SystemExit("this database already has a business; nothing was changed")
     b = c.execute("""insert into businesses (name, owner_name, owner_chat_id, finco_user_id, created_at) values ('Addis Beverage Supply', 'Mulugeta Assefa', %s, %s, %s)
-                     returning id""", [OWNER_CHAT, FINCO_USER, now]).fetchone()["id"]
+                     returning id""", [OWNER_CHAT if chats else None, FINCO_USER, now]).fetchone()["id"]
     c.execute("""insert into policy (business_id, own_accounts) values (%s, '[{"name": "Mulugeta Assefa"}]')""", [b])
     n = 0
     for name, contact, phone, lang, chat, invoices, promises in CUSTOMERS:
         u = c.execute("""insert into customers (business_id, name, contact_name, phone, language, telegram_chat_id) values (%s,%s,%s,%s,%s,%s) returning id""",
-                      [b, name, contact, phone, lang, chat]).fetchone()["id"]
+                      [b, name, contact, phone, lang, chat if chats else None]).fetchone()["id"]
         first = None
         for birr, issued, due_ago, paid_after in invoices:
             due = today - timedelta(days=due_ago)
@@ -61,12 +64,15 @@ def seed(c, now: datetime) -> UUID:
     return b
 
 
-def main(url: str, day: date | None = None) -> None:
+def main(url: str, chats: bool = True) -> None:
     with psycopg.connect(url, row_factory=dict_row) as c:
-        b = seed(c, at(day, 9) if day else datetime.now(ADDIS))
-        code = c.execute("select owner_link_code from businesses where id = %s", [b]).fetchone()["owner_link_code"]
-    print(f"seeded business {b}\nowner's /start code (if no chat is set): {code}")
+        b = seed(c, datetime.now(ADDIS), chats)
+        codes = c.execute("""select 'owner' as name, owner_link_code as code from businesses where id = %s
+                             union all (select name, link_code from customers where business_id = %s order by name)""", [b, b]).fetchall()
+    print(f"seeded business {b}")
+    if not chats:
+        print("\n".join(f"{r['name']}: /start {r['code']}" for r in codes))
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], date.fromisoformat(sys.argv[2]) if len(sys.argv) > 2 else None)
+    main(sys.argv[1], chats="--real-telegram" not in sys.argv)
