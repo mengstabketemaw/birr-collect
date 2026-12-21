@@ -1,0 +1,326 @@
+{
+ "note": "Made by make_matching.py. Wording from Finco's fixtures; every person is invented.",
+ "customers": [
+  {
+   "name": "Abebe Kebede Store",
+   "contact": "Abebe Kebede",
+   "phone": "0911223245",
+   "invoices": [
+    [
+     4200,
+     "2026-12-20"
+    ]
+   ]
+  },
+  {
+   "name": "Selam Mini Market",
+   "contact": "ሰላማዊት ኃይሌ",
+   "phone": "0911448470",
+   "invoices": [
+    [
+     10000,
+     "2026-12-21"
+    ],
+    [
+     2500,
+     "2026-12-28"
+    ]
+   ]
+  },
+  {
+   "name": "Dawit Tadesse Bekele",
+   "contact": null,
+   "phone": "0922112771",
+   "invoices": [
+    [
+     6000,
+     "2026-12-19"
+    ]
+   ]
+  },
+  {
+   "name": "Dawit Tadesse Girma",
+   "contact": null,
+   "phone": "0922119999",
+   "invoices": [
+    [
+     6000,
+     "2026-12-22"
+    ]
+   ]
+  },
+  {
+   "name": "Bekele Haile",
+   "contact": null,
+   "phone": "0933000001",
+   "invoices": [
+    [
+     1500,
+     "2026-12-15"
+    ]
+   ]
+  },
+  {
+   "name": "Hana Suk",
+   "contact": "Hana Bekele",
+   "phone": "0933553414",
+   "invoices": [
+    [
+     3000,
+     "2026-12-18"
+    ]
+   ]
+  },
+  {
+   "name": "Meskel Cafe",
+   "contact": "Yohannes Girma",
+   "phone": "0944116612",
+   "invoices": [
+    [
+     3000,
+     "2026-12-20"
+    ]
+   ],
+   "known": [
+    [
+     "name",
+     "Mahlet Kebede Tesfaye"
+    ],
+    [
+     "account_last4",
+     "0366"
+    ]
+   ]
+  },
+  {
+   "name": "Tigist Corner",
+   "contact": "ትዕግስት አለሙ",
+   "phone": null,
+   "invoices": [
+    [
+     20000,
+     "2026-12-24"
+    ]
+   ],
+   "promise": [
+    8000,
+    "2026-12-22"
+   ]
+  }
+ ],
+ "own_accounts": [
+  {
+   "name": "Mulugeta Assefa"
+  }
+ ],
+ "cases": [
+  {
+   "name": "name and amount",
+   "sender": "127",
+   "body": "Dear Mulugeta\nYou have received ETB 4,200.00 from Abebe Kebede(2519****3245)  on 21/12/2026 09:30:12. Your transaction number is DLL1AAAAA1. Your current E-Money Account balance is ETB 90,665.16.\nThank you for using telebirr\nEthio telecom",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": "Abebe Kebede Store",
+   "expect": "auto"
+  },
+  {
+   "name": "name in small letters, three names",
+   "sender": "127",
+   "body": "Dear Mulugeta\nYou have received ETB 4,200.00 from abebe kebede alemu(2519****3245)  on 21/12/2026 09:30:12. Your transaction number is DLL1AAAAA2. Your current E-Money Account balance is ETB 90,665.16.\nThank you for using telebirr\nEthio telecom",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": "Abebe Kebede Store",
+   "expect": "auto"
+  },
+  {
+   "name": "name and phone, part of the amount",
+   "sender": "127",
+   "body": "Dear Mulugeta\nYou have received ETB 1,000.00 from Abebe Kebede(2519****3245)  on 21/12/2026 09:30:12. Your transaction number is DLL1AAAAA3. Your current E-Money Account balance is ETB 90,665.16.\nThank you for using telebirr\nEthio telecom",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": "Abebe Kebede Store",
+   "expect": "auto"
+  },
+  {
+   "name": "name fits, but neither number nor amount does",
+   "sender": "127",
+   "body": "Dear Mulugeta\nYou have received ETB 999.00 from Abebe Kebede(2519****7777)  on 21/12/2026 09:30:12. Your transaction number is DLL1AAAAA4. Your current E-Money Account balance is ETB 90,665.16.\nThank you for using telebirr\nEthio telecom",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": null,
+   "expect": "ask"
+  },
+  {
+   "name": "Ge'ez name in our books, Latin on the SMS",
+   "sender": "127",
+   "body": "Dear Mulugeta\nYou have received ETB 10,000.00 from Selamawit Haile(2519****8470)  on 21/12/2026 09:30:12. Your transaction number is DLL1AAAAA5. Your current E-Money Account balance is ETB 90,665.16.\nThank you for using telebirr\nEthio telecom",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": "Selam Mini Market",
+   "expect": "auto"
+  },
+  {
+   "name": "same, with an extra id after the number",
+   "sender": "127",
+   "body": "Dear Mulugeta\nYou have received ETB 2,500.00 from Selamawit Haile(2519****8470) 100409  on 21/12/2026 09:30:12. Your transaction number is DLL1AAAAA6. Your current E-Money Account balance is ETB 90,665.16.\nThank you for using telebirr\nEthio telecom",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": "Selam Mini Market",
+   "expect": "auto"
+  },
+  {
+   "name": "Ge'ez name with unwritten vowels, amount of a promise",
+   "sender": "CBE",
+   "body": "Dear Mulugeta Assefa Worku You have received ETB 8,000.00 from account 1********5512 (Tigist Alemu Desta) to your account 1********4321. Your current balance is ETB25,132.86. Thanks for Banking with CBE. https://mbreciept.cbe.com.et/v2-eeeeeeeeeeeeeeeeeeee  for feedback: https://forms.gle/xxxxxxxxxxxxxxxxx",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": "Tigist Corner",
+   "expect": "auto"
+  },
+  {
+   "name": "everything owed at once",
+   "sender": "127",
+   "body": "Dear Mulugeta\nYou have received ETB 12,500.00 from Selamawit Haile(2519****1212)  on 21/12/2026 09:30:12. Your transaction number is DLL1AAAAA7. Your current E-Money Account balance is ETB 90,665.16.\nThank you for using telebirr\nEthio telecom",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": "Selam Mini Market",
+   "expect": "auto"
+  },
+  {
+   "name": "look-alikes: the full name tells",
+   "sender": "CBE",
+   "body": "Dear Mulugeta Assefa Worku You have received ETB 6,000.00 from account 1********4410 (Dawit Tadesse Bekele) to your account 1********4321. Your current balance is ETB25,132.86. Thanks for Banking with CBE. https://mbreciept.cbe.com.et/v2-eeeeeeeeeeeeeeeeeeee  for feedback: https://forms.gle/xxxxxxxxxxxxxxxxx",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": "Dawit Tadesse Bekele",
+   "expect": "auto"
+  },
+  {
+   "name": "look-alikes: two names only",
+   "sender": "127",
+   "body": "Dear Mulugeta\nYou have received ETB 6,000.00 from Dawit Tadesse(2519****5550)  on 21/12/2026 09:30:12. Your transaction number is DLL1AAAAA8. Your current E-Money Account balance is ETB 90,665.16.\nThank you for using telebirr\nEthio telecom",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": "Dawit Tadesse Girma",
+   "expect": "ask"
+  },
+  {
+   "name": "look-alikes: two names, but a known phone",
+   "sender": "127",
+   "body": "Dear Mulugeta\nYou have received ETB 6,000.00 from Dawit Tadesse(2519****9999)  on 21/12/2026 09:30:12. Your transaction number is DLL1AAAAA9. Your current E-Money Account balance is ETB 90,665.16.\nThank you for using telebirr\nEthio telecom",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": "Dawit Tadesse Girma",
+   "expect": "auto"
+  },
+  {
+   "name": "one letter off is another person",
+   "sender": "127",
+   "body": "Dear Mulugeta\nYou have received ETB 1,500.00 from Bekela Haile(2519****6060)  on 21/12/2026 09:30:12. Your transaction number is DLL1BBBBB1. Your current E-Money Account balance is ETB 90,665.16.\nThank you for using telebirr\nEthio telecom",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": null,
+   "expect": "ask"
+  },
+  {
+   "name": "a different father's name",
+   "sender": "127",
+   "body": "Dear Mulugeta\nYou have received ETB 1,500.00 from Bekele Hailu(2519****6061)  on 21/12/2026 09:30:12. Your transaction number is DLL1BBBBB2. Your current E-Money Account balance is ETB 90,665.16.\nThank you for using telebirr\nEthio telecom",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": null,
+   "expect": "ask"
+  },
+  {
+   "name": "two invoices of 3,000, stranger's name",
+   "sender": "127",
+   "body": "Dear Mulugeta\nYou have received ETB 3,000.00 from Kidus Worku(2519****1111)  on 21/12/2026 09:30:12. Your transaction number is DLL1BBBBB3. Your current E-Money Account balance is ETB 90,665.16.\nThank you for using telebirr\nEthio telecom",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": "Hana Suk",
+   "expect": "ask"
+  },
+  {
+   "name": "two invoices of 3,000, name known",
+   "sender": "127",
+   "body": "Dear Mulugeta\nYou have received ETB 3,000.00 from Hana Bekele(2519****3414)  on 21/12/2026 09:30:12. Your transaction number is DLL1BBBBB4. Your current E-Money Account balance is ETB 90,665.16.\nThank you for using telebirr\nEthio telecom",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": "Hana Suk",
+   "expect": "auto"
+  },
+  {
+   "name": "payer learned from an earlier answer",
+   "sender": "CBE",
+   "body": "Dear Mulugeta Assefa Worku You have received ETB 3,000.00 from account 1********0366 (Mahlet Kebede Tesfaye) to your account 1********4321. Your current balance is ETB25,132.86. Thanks for Banking with CBE. https://mbreciept.cbe.com.et/v2-eeeeeeeeeeeeeeeeeeee  for feedback: https://forms.gle/xxxxxxxxxxxxxxxxx",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": "Meskel Cafe",
+   "expect": "auto"
+  },
+  {
+   "name": "known digits, somebody else's name",
+   "sender": "CBE",
+   "body": "Dear Mulugeta Assefa Worku You have received ETB 3,000.00 from account 1********0366 (Solomon Tsegaye Abate) to your account 1********4321. Your current balance is ETB25,132.86. Thanks for Banking with CBE. https://mbreciept.cbe.com.et/v2-eeeeeeeeeeeeeeeeeeee  for feedback: https://forms.gle/xxxxxxxxxxxxxxxxx",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": null,
+   "expect": "ask"
+  },
+  {
+   "name": "known telebirr digits on a bank account",
+   "sender": "CBE",
+   "body": "Dear Mulugeta Assefa Worku You have received ETB 3,000.00 from account 1********3414 (Rahel Mesfin Tola) to your account 1********4321. Your current balance is ETB25,132.86. Thanks for Banking with CBE. https://mbreciept.cbe.com.et/v2-eeeeeeeeeeeeeeeeeeee  for feedback: https://forms.gle/xxxxxxxxxxxxxxxxx",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": null,
+   "expect": "ask"
+  },
+  {
+   "name": "only an amount, from a bank",
+   "sender": "127",
+   "body": "Dear Mulugeta,\nYou have received  ETB 4,200.00 by transaction number DLL1BBBBB5 on 2026-12-21 09:30:12 from Zemen Bank to your telebirr Account 251911000111 - Mulugeta Assefa Worku. Your current balance is ETB 93,000.00.\nThank you for using telebirr\nEthio telecom",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": "Abebe Kebede Store",
+   "expect": "ask"
+  },
+  {
+   "name": "only an amount, no payer at all",
+   "sender": "CBE",
+   "body": "Dear Mr Mulugeta your Account 1********4321 has been credited with ETB 4200.00. Your Current Balance is ETB 44763.03. Thank you for Banking with CBE! for Reciept https://apps.cbe.com.et:100/BranchReceipt/FT262861BBBB&00004321",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": "Abebe Kebede Store",
+   "expect": "ask"
+  },
+  {
+   "name": "branch deposit",
+   "sender": "Zemen Bank",
+   "body": "Dear Customer,\nBirr 20000 Miscellaneous- deposit has been made to A/c No 131xxxxxxxx5678 on 21-Dec-2026 . The A/c Available Bal.is Birr 62173.17 and the transaction Branch is Meskel Flower Banking Center (MFBC).\nThank you for banking with Zemen Bank",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": "Tigist Corner",
+   "expect": "ask"
+  },
+  {
+   "name": "nothing fits",
+   "sender": "127",
+   "body": "Dear Mulugeta\nYou have received ETB 77.00 from Lidya Solomon(2519****2020)  on 21/12/2026 09:30:12. Your transaction number is DLL1BBBBB6. Your current E-Money Account balance is ETB 90,665.16.\nThank you for using telebirr\nEthio telecom",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": null,
+   "expect": "ask"
+  },
+  {
+   "name": "the owner's own money",
+   "sender": "127",
+   "body": "Dear Mulugeta\nYou have received ETB 4,200.00 from Mulugeta Assefa(2519****4321)  on 21/12/2026 09:30:12. Your transaction number is DLL1BBBBB7. Your current E-Money Account balance is ETB 90,665.16.\nThank you for using telebirr\nEthio telecom",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": null,
+   "expect": "own"
+  },
+  {
+   "name": "a refund from a merchant",
+   "sender": "127",
+   "body": "Dear Mulugeta\nYou have received ETB 3,000.00 from Binary Technologies PLC - short code 500458 on 21/12/2026 09:30:12. Your transaction number is DLL1BBBBB8. Your current E-Money Account balance is ETB 2,686.06.To download your payment information please click this link: https://transactioninfo.ethiotelecom.et/receipt/DLL1BBBBB8",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": null,
+   "expect": "ask"
+  },
+  {
+   "name": "money going out",
+   "sender": "127",
+   "body": "Dear Mulugeta\nYou have transferred ETB 4,200.00 to Abebe Kebede (2519****3245) on 21/12/2026 09:30:12. Your transaction number is DLL1BBBBB9. The service fee is  ETB 0.87 and  15% VAT on the service fee is ETB 0.13. Your current E-Money Account  balance is ETB 2,791.06.\nThank you for using telebirr\nEthio telecom",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": null,
+   "expect": "dropped"
+  },
+  {
+   "name": "a loan paid out",
+   "sender": "127",
+   "body": "Dear Mulugeta\nYour credit request with 31500001 contract number is successful. The credit amount is ETB 4,200.00 and facilitation fee ETB 20.00.",
+   "received_at": "2026-12-21T09:30:20+03:00",
+   "truth": null,
+   "expect": "dropped"
+  }
+ ]
+}

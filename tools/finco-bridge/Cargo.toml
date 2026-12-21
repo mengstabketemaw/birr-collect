@@ -1,0 +1,14 @@
+[package]
+name = "finco-bridge"
+version = "0.1.0"
+edition = "2021"
+description = "Runs recorded SMS through Finco's own parser, printing rows as Finco syncs them"
+
+[dependencies]
+finco-core = { git = "https://github.com/mengstabketemaw/finco", rev = "8c16bc0b01d3aad0a0ced46da1e25a3e7053f2a5" }
+anyhow = "1"
+chrono = "0.4"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[workspace]

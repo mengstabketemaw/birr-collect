@@ -1,0 +1,262 @@
+[
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "baf78981c16fb22b",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_in.person\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":420000,\"fee\":0,\"balance\":9066516,\"outstanding\":null,\"counterparty\":\"Abebe Kebede\",\"counterparty_account\":\"****3245\",\"account\":null,\"reference\":\"DLL1AAAAA1\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "920edd13aa391df6",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_in.person\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":420000,\"fee\":0,\"balance\":9066516,\"outstanding\":null,\"counterparty\":\"abebe kebede alemu\",\"counterparty_account\":\"****3245\",\"account\":null,\"reference\":\"DLL1AAAAA2\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "d53f252539c7fb22",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_in.person\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":100000,\"fee\":0,\"balance\":9066516,\"outstanding\":null,\"counterparty\":\"Abebe Kebede\",\"counterparty_account\":\"****3245\",\"account\":null,\"reference\":\"DLL1AAAAA3\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "366cc960fa4759c1",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_in.person\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":99900,\"fee\":0,\"balance\":9066516,\"outstanding\":null,\"counterparty\":\"Abebe Kebede\",\"counterparty_account\":\"****7777\",\"account\":null,\"reference\":\"DLL1AAAAA4\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "f8c411ac6b6f4562",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_in.person\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":1000000,\"fee\":0,\"balance\":9066516,\"outstanding\":null,\"counterparty\":\"Selamawit Haile\",\"counterparty_account\":\"****8470\",\"account\":null,\"reference\":\"DLL1AAAAA5\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "2256e02276d9209f",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_in.person\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":250000,\"fee\":0,\"balance\":9066516,\"outstanding\":null,\"counterparty\":\"Selamawit Haile\",\"counterparty_account\":\"****8470\",\"account\":null,\"reference\":\"DLL1AAAAA6\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "f6ecd4999c983866",
+      "parsed": "{\"rule_id\":\"cbe.transfer_in\",\"source\":\"cbe\",\"kind\":\"transfer_in\",\"amount\":800000,\"fee\":0,\"balance\":2513286,\"outstanding\":null,\"counterparty\":\"Tigist Alemu Desta\",\"counterparty_account\":\"****5512\",\"account\":\"****4321\",\"reference\":\"v2-eeeeeeeeeeeeeeeeeeee\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:20+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "5418bfead64d7fb4",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_in.person\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":1250000,\"fee\":0,\"balance\":9066516,\"outstanding\":null,\"counterparty\":\"Selamawit Haile\",\"counterparty_account\":\"****1212\",\"account\":null,\"reference\":\"DLL1AAAAA7\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "ce0254e1d6455299",
+      "parsed": "{\"rule_id\":\"cbe.transfer_in\",\"source\":\"cbe\",\"kind\":\"transfer_in\",\"amount\":600000,\"fee\":0,\"balance\":2513286,\"outstanding\":null,\"counterparty\":\"Dawit Tadesse Bekele\",\"counterparty_account\":\"****4410\",\"account\":\"****4321\",\"reference\":\"v2-eeeeeeeeeeeeeeeeeeee\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:20+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "ab84dc961f9417f0",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_in.person\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":600000,\"fee\":0,\"balance\":9066516,\"outstanding\":null,\"counterparty\":\"Dawit Tadesse\",\"counterparty_account\":\"****5550\",\"account\":null,\"reference\":\"DLL1AAAAA8\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "1092c8d7ad9c4a10",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_in.person\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":600000,\"fee\":0,\"balance\":9066516,\"outstanding\":null,\"counterparty\":\"Dawit Tadesse\",\"counterparty_account\":\"****9999\",\"account\":null,\"reference\":\"DLL1AAAAA9\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "5023f3e909a5678a",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_in.person\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":150000,\"fee\":0,\"balance\":9066516,\"outstanding\":null,\"counterparty\":\"Bekela Haile\",\"counterparty_account\":\"****6060\",\"account\":null,\"reference\":\"DLL1BBBBB1\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "f3969a8711a7ffb8",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_in.person\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":150000,\"fee\":0,\"balance\":9066516,\"outstanding\":null,\"counterparty\":\"Bekele Hailu\",\"counterparty_account\":\"****6061\",\"account\":null,\"reference\":\"DLL1BBBBB2\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "5b023c82326eac5c",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_in.person\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":300000,\"fee\":0,\"balance\":9066516,\"outstanding\":null,\"counterparty\":\"Kidus Worku\",\"counterparty_account\":\"****1111\",\"account\":null,\"reference\":\"DLL1BBBBB3\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "612cd0bee3c70791",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_in.person\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":300000,\"fee\":0,\"balance\":9066516,\"outstanding\":null,\"counterparty\":\"Hana Bekele\",\"counterparty_account\":\"****3414\",\"account\":null,\"reference\":\"DLL1BBBBB4\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "95684dbbfdbcb1a6",
+      "parsed": "{\"rule_id\":\"cbe.transfer_in\",\"source\":\"cbe\",\"kind\":\"transfer_in\",\"amount\":300000,\"fee\":0,\"balance\":2513286,\"outstanding\":null,\"counterparty\":\"Mahlet Kebede Tesfaye\",\"counterparty_account\":\"****0366\",\"account\":\"****4321\",\"reference\":\"v2-eeeeeeeeeeeeeeeeeeee\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:20+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "ffc4397b28cc3ada",
+      "parsed": "{\"rule_id\":\"cbe.transfer_in\",\"source\":\"cbe\",\"kind\":\"transfer_in\",\"amount\":300000,\"fee\":0,\"balance\":2513286,\"outstanding\":null,\"counterparty\":\"Solomon Tsegaye Abate\",\"counterparty_account\":\"****0366\",\"account\":\"****4321\",\"reference\":\"v2-eeeeeeeeeeeeeeeeeeee\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:20+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "f8b36f0779d37f89",
+      "parsed": "{\"rule_id\":\"cbe.transfer_in\",\"source\":\"cbe\",\"kind\":\"transfer_in\",\"amount\":300000,\"fee\":0,\"balance\":2513286,\"outstanding\":null,\"counterparty\":\"Rahel Mesfin Tola\",\"counterparty_account\":\"****3414\",\"account\":\"****4321\",\"reference\":\"v2-eeeeeeeeeeeeeeeeeeee\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:20+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "e4bac7f00bd9bf72",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_in.bank\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":420000,\"fee\":0,\"balance\":9300000,\"outstanding\":null,\"counterparty\":\"Zemen Bank\",\"counterparty_account\":null,\"account\":null,\"reference\":\"DLL1BBBBB5\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "d31461338a1464f8",
+      "parsed": "{\"rule_id\":\"cbe.credit\",\"source\":\"cbe\",\"kind\":\"credit\",\"amount\":420000,\"fee\":0,\"balance\":4476303,\"outstanding\":null,\"counterparty\":null,\"counterparty_account\":null,\"account\":\"****4321\",\"reference\":\"FT262861BBBB\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:20+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "133099d9ce95ada5",
+      "parsed": "{\"rule_id\":\"zemen.deposit\",\"source\":\"zemen\",\"kind\":\"deposit\",\"amount\":2000000,\"fee\":0,\"balance\":6217317,\"outstanding\":null,\"counterparty\":null,\"counterparty_account\":null,\"account\":\"****5678\",\"reference\":null,\"target_number\":null,\"description\":\"Miscellaneous\",\"occurred_at\":\"2026-12-21T09:30:20+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "387e2df7fe042134",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_in.person\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":7700,\"fee\":0,\"balance\":9066516,\"outstanding\":null,\"counterparty\":\"Lidya Solomon\",\"counterparty_account\":\"****2020\",\"account\":null,\"reference\":\"DLL1BBBBB6\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "f9e19b637f0c61d8",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_in.person\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":420000,\"fee\":0,\"balance\":9066516,\"outstanding\":null,\"counterparty\":\"Mulugeta Assefa\",\"counterparty_account\":\"****4321\",\"account\":null,\"reference\":\"DLL1BBBBB7\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "92bf413651440ea0",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_in.merchant\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":300000,\"fee\":0,\"balance\":268606,\"outstanding\":null,\"counterparty\":\"Binary Technologies PLC\",\"counterparty_account\":\"500458\",\"account\":null,\"reference\":\"DLL1BBBBB8\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "97207f8e65542ea1",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_out.person\",\"source\":\"telebirr\",\"kind\":\"transfer_out\",\"amount\":420000,\"fee\":100,\"balance\":279106,\"outstanding\":null,\"counterparty\":\"Abebe Kebede\",\"counterparty_account\":\"****3245\",\"account\":null,\"reference\":\"DLL1BBBBB9\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  },
+  {
+    "outcome": "parsed",
+    "row": {
+      "deleted": 0,
+      "id": "eda10ff4cad3f5fe",
+      "parsed": "{\"rule_id\":\"telebirr.loan_draw\",\"source\":\"telebirr\",\"kind\":\"loan_draw\",\"amount\":420000,\"fee\":2000,\"balance\":null,\"outstanding\":null,\"counterparty\":null,\"counterparty_account\":null,\"account\":null,\"reference\":\"31500001\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:20+03:00\"}",
+      "received_at": 1797834620000,
+      "updated_at": 1797834620000
+    }
+  }
+]
