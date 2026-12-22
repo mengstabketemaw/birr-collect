@@ -8,6 +8,9 @@ arrives and tells the owner what to expect.
 Code decides money and timing. The model only reads messages and words replies,
 and its text is checked against the ledger before it is sent.
 
+[Watch the demo](demo/birr-collect-demo.mp4) (73 seconds, long waits cut) or see
+the [screenshots](demo). Real Gemini; test phones stand in for Telegram.
+
 ## Run it on this computer
 
 Needs Postgres programs (`initdb`), [uv](https://docs.astral.sh/uv/), Node and
@@ -81,7 +84,8 @@ Something must call `POST /tasks/tick` regularly.
 
 - The gateway is a sandbox: no real money moves through pay links.
 - The stand-in model follows rules written alongside the 40-reply suite, so its
-  score says nothing about Gemini. Run the suite with Gemini before trusting it.
+  score says nothing about Gemini. `gemini-flash-lite-latest` read 40 of 40 on
+  22 Dec 2026; run the suite again after changing the model or the prompt.
 - The stand-in cannot read real photos; the demo photo carries its text with it.
 - The simulation compares ladders under assumed behaviour, not real shops.
 - Bank and telebirr SMS carry no invoice code, so matching relies on name,
