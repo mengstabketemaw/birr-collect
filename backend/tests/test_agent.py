@@ -283,3 +283,20 @@ def test_email_replies_are_read_once(w):
     assert len(w.all("select * from promises")) == 1
     assert sum("Noted" in m.text for m in w.app.mailer.sent) == 1
     assert new_text("ok, Friday\n\nOn Mon, 21 Dec 2026 Supply wrote:\n> pay now") == "ok, Friday"
+
+
+def test_amharic_prefixes_do_not_hide_dates_and_codes():
+    from datetime import date
+
+    from birr import nlu
+    today = date(2026, 12, 22)
+    assert nlu.resolve_date("በ25/12/2026 እከፍላለሁ", today) == date(2026, 12, 25)
+    assert nlu.amounts("5000 ብር በ25/12/2026 እከፍላለሁ", 1_000_000, today) == [500_000]
+    f = facts.Facts(today)
+    f.add("BC-1018", 1_000_000, today)
+    assert facts.problems("የBC-1018 10,000 ብር በ22/12/2026 ይክፈሉ።", f) == []
+    assert facts.problems("BC-1018ን 10,000 ብር እስከ 22/12/2026 ይክፈሉ።", f) == []
+    # still checked, not skipped
+    assert facts.problems("የBC-1018 10,000 ብር በ23/12/2026 ይክፈሉ።", f)
+    assert facts.problems("የBC-1018 9,000 ብር ይክፈሉ።", f)
+    assert facts.problems("የBC-1019 10,000 ብር ይክፈሉ።", f)

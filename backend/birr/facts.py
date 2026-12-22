@@ -71,7 +71,7 @@ def for_customer(c, customer_id: UUID, today: date, only_invoice: UUID | None = 
 
 
 _URL = re.compile(r"https?://\S+|\bwww\.\S+|\b[\w-]+\.(?:com|net|org|io|et|me|link)\b\S*", re.I)
-_CODE = re.compile(r"\bBC-(\d+)\b", re.I)
+_CODE = re.compile(rf"{nlu.START}BC-(\d+){nlu.END}", re.I)
 _TERMS = re.compile(
     r"discount|waiv|forgiv|write.?off|\bfree\b|\bhalf\b|no need to pay|don'?t (?:need|have) to pay|extra time|extension"
     r"|ቅናሽ|ምህረት|ግማሽ|መክፈል የለብ|kinash|qinash|gimash|mekfel yeleb", re.I)

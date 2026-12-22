@@ -75,6 +75,9 @@ _NUMBERS = {
 _NUM_WORD = "|".join(sorted(_NUMBERS, key=len, reverse=True))
 _THOUSAND = r"(?:k\b|thousand|ሺህ|ሺ|shih?\b)"
 _DAYS = r"(?:days?|ቀናት|ቀን|ken\b|qen\b)"
+# Where a figure or code starts and ends. Not \b: Amharic glues its prefixes
+# and endings on ("በ25/12/2026", "የBC-1018"), and \b sees one word there.
+START, END = r"(?<![0-9a-z_])", r"(?![0-9a-z_])"
 
 
 def _num(s: str) -> int | None:
@@ -98,11 +101,11 @@ def _dates(s: str, today: date) -> list[tuple[tuple[int, int], date]]:
             for i in range(*m.span()):
                 taken[i] = True
 
-    for m in re.finditer(r"\b(\d{4})-(\d\d)-(\d\d)\b", s):
+    for m in re.finditer(rf"{START}(\d{{4}})-(\d\d)-(\d\d){END}", s):
         add(m, _safe(int(m[1]), int(m[2]), int(m[3])))
-    for m in re.finditer(r"\b(\d{1,2})/(\d{1,2})(?:/(\d{4}|\d\d))?\b", s):  # day first, as Ethiopian banks write it
+    for m in re.finditer(rf"{START}(\d{{1,2}})/(\d{{1,2}})(?:/(\d{{4}}|\d\d))?{END}", s):  # day first, as Ethiopian banks write it
         add(m, _upcoming(int(m[1]), int(m[2]), m[3], today))
-    for m in re.finditer(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?(?: of)? {_MONTH_RE}\b(?:,? (\d{{4}}))?", s):
+    for m in re.finditer(rf"{START}(\d{{1,2}})(?:st|nd|rd|th)?(?: of)? {_MONTH_RE}\b(?:,? (\d{{4}}))?", s):
         add(m, _upcoming(int(m[1]), _MONTHS[m[2]], m[3], today))
     for m in re.finditer(rf"\b{_MONTH_RE} (\d{{1,2}})(?:st|nd|rd|th)?\b(?:,? (\d{{4}}))?", s):
         add(m, _upcoming(int(m[2]), _MONTHS[m[1]], m[3], today))
@@ -165,7 +168,7 @@ def amounts(text: str, balance: int, today: date) -> list[int]:
     s = normalize(text)
     for (a, b), _ in _dates(s, today):
         s = s[:a] + " " * (b - a) + s[b:]
-    s = re.sub(r"\bbc-?\d+\b", " ", s)
+    s = re.sub(rf"{START}bc-?\d+{END}", " ", s)
     s = re.sub(r"\b\d{9,}\b", " ", s)  # phone and account numbers
     found = []
     for m in re.finditer(rf"(?<![\w.])(\d{{1,3}}(?:,\d{{3}})+|\d+)(\.\d{{1,2}})?\s?({_THOUSAND})?(?!\s?{_DAYS})(?!\d|st\b|nd\b|rd\b|th\b|%)", s):

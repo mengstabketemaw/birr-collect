@@ -5,6 +5,8 @@ import json
 from datetime import date
 from pathlib import Path
 
+import httpx
+
 SUITE = Path(__file__).resolve().parents[1] / "tests" / "suites" / "replies.json"
 
 
@@ -34,14 +36,24 @@ def mistakes(expected: dict, got: dict) -> list[str]:
 
 def run(read) -> list[tuple[str, list[str]]]:
     today, balance, replies = load()
-    return [(r["text"], mistakes(r, read(r["text"], balance, today))) for r in replies]
+    out = []
+    for r in replies:
+        try:
+            wrong = mistakes(r, read(r["text"], balance, today))
+        except httpx.HTTPError as e:  # no answer is a miss, not the end of the run
+            wrong = [f"no answer: {getattr(getattr(e, 'response', None), 'status_code', type(e).__name__)}"]
+        out.append((r["text"], wrong))
+    return out
 
 
 def main() -> int:
     from .config import Settings
     from .llm import make_llm, reader_for
     s = Settings.from_env()
-    results = run(reader_for(make_llm(s)))
+    llm = make_llm(s)
+    if s.llm == "gemini":
+        llm.waits = (5, 15, 30, 30)  # nobody is waiting; outlast a per-minute quota
+    results = run(reader_for(llm))
     for text, wrong in results:
         if wrong:
             print(f"✗ {text}\n    " + "; ".join(wrong))

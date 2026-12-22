@@ -3,7 +3,9 @@ that needs no key; `gemini` is Gemini Flash with function calling."""
 
 import base64
 import json
+import logging
 import re
+import time
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -13,6 +15,7 @@ import httpx
 
 from . import nlu
 
+log = logging.getLogger("birr.llm")
 PROMPT_VERSION = "v1"
 PROMPT = (Path(__file__).parent / "prompts" / f"{PROMPT_VERSION}.md").read_text()
 
@@ -105,6 +108,10 @@ def _embedded_text(data: bytes) -> str:
 
 
 class GeminiLLM:
+    # Seconds before each new try when Gemini is busy (503) or over its
+    # per-minute quota (429). Short: a customer is waiting for the answer.
+    waits: tuple[float, ...] = (1, 4, 10)
+
     def __init__(self, key: str, model: str):
         self.version = f"{PROMPT_VERSION}/{model}"
         self._url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -121,8 +128,7 @@ class GeminiLLM:
                 {"functionResponse": {"name": c.name, "response": r}} for c, r in zip(decision.calls, results)]})
         body = {"system_instruction": {"parts": [{"text": PROMPT}]}, "contents": contents,
                 "tools": [{"functionDeclarations": tools}], "generationConfig": {"temperature": 0}}
-        r = self._http.post(self._url, json=body)
-        r.raise_for_status()
+        r = self._post(body)
         candidate = (r.json().get("candidates") or [{}])[0]
         content = candidate.get("content") or {}
         got = content.get("parts") or []
@@ -130,27 +136,50 @@ class GeminiLLM:
         text = "".join(p["text"] for p in got if "text" in p and not p.get("thought")).strip()
         return Decision(calls, text or None, content if got else {"role": "model", "parts": [{"text": ""}]})
 
+    def _post(self, body: dict) -> httpx.Response:
+        for wait in (*self.waits, None):
+            r = self._http.post(self._url, json=body)
+            if r.status_code not in (429, 500, 503) or wait is None:
+                break
+            log.info("gemini answered %s, trying again in %ss", r.status_code, wait)
+            time.sleep(wait)
+        r.raise_for_status()
+        return r
+
 
 def reader_for(llm: LLM):
     """Adapts a model to the reply suite: what would be recorded for this reply?"""
-    from .tools import declarations, read_parts, read_promise
+    from .money import fmt
+    from .tools import Refused, declarations, read_parts, read_promise
 
     def read(text: str, balance: int, today: date) -> dict:
         ctx = {"event": {"type": "customer_message", "text": text}, "today": today.isoformat(), "weekday": f"{today:%A}",
                "customer": {"name": "Test shop"}, "focus": "BC-1001", "recent": [], "promises": [],
-               "open_items": [{"code": "BC-1001", "balance": balance, "invoice_balance": balance, "due": today.isoformat()}]}
-        d = llm.decide(ctx, declarations("customer_message"), [])
-        # Some models classify first and act in the next turn.
-        calls = list(d.calls)
-        if calls and all(c.name == "classify_reply" for c in calls) and calls[0].args.get("intent") in ("promise", "plan_request", "dispute"):
-            calls += llm.decide(ctx, declarations("customer_message"), [(d, [{"ok": True}] * len(calls))]).calls
-        by_name = {c.name: c.args for c in calls}
-        seen = by_name.get("classify_reply", {})
-        out = {"intent": "stop" if nlu.is_stop(text) else seen.get("intent"), "language": nlu.language_of(text)}
-        if p := by_name.get("record_promise"):
-            amount, day = read_promise(p, text, balance, today)
-            out["date"], out["amount"] = day, balance if amount is None else amount
-        if p := by_name.get("propose_payment_plan"):
-            out["parts"] = read_parts(p, text, balance, today)
+               "open_items": [{"code": "BC-1001", "balance": balance, "invoice_balance": balance, "balance_text": f"{fmt(balance)} birr", "due": today.isoformat()}]}
+        out: dict = {"intent": None, "language": nlu.language_of(text)}
+        turns: list = []
+        # As in agent.run: the model may classify first and act in the next
+        # turn, and a refused call goes back to it for another try.
+        while len(turns) < 3:
+            d = llm.decide(ctx, declarations("customer_message"), turns)
+            results = []
+            for c in d.calls:
+                try:
+                    if c.name == "classify_reply":
+                        out["intent"] = c.args.get("intent")
+                    elif c.name == "record_promise":
+                        amount, day = read_promise(c.args, text, balance, today)
+                        out["date"], out["amount"] = day, balance if amount is None else amount
+                    elif c.name == "propose_payment_plan":
+                        out["parts"] = read_parts(c.args, text, balance, today)
+                    results.append({"ok": True})
+                except Refused as e:
+                    results.append({"refused": str(e)})
+            turns.append((d, results))
+            acted = any(c.name != "classify_reply" for c in d.calls) and all("ok" in r for r in results)
+            if not d.calls or acted or out["intent"] not in ("promise", "plan_request", "dispute"):
+                break
+        if nlu.is_stop(text):
+            out["intent"] = "stop"
         return out
     return read
