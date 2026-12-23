@@ -221,7 +221,7 @@
   {
    "name": "two invoices of 3,000, stranger's name",
    "sender": "127",
-   "body": "Dear Mulugeta\nYou have received ETB 3,000.00 from Kidus Worku(2519****1111)  on 21/12/2026 09:30:12. Your transaction number is DLL1BBBBB3. Your current E-Money Account balance is ETB 90,665.16.\nThank you for using telebirr\nEthio telecom",
+   "body": "Dear Mulugeta\nYou have received ETB 3,000.00 from Samuel Worku(2519****1111)  on 21/12/2026 09:30:12. Your transaction number is DLL1BBBBB3. Your current E-Money Account balance is ETB 90,665.16.\nThank you for using telebirr\nEthio telecom",
    "received_at": "2026-12-21T09:30:20+03:00",
    "truth": "Hana Suk",
    "expect": "ask"

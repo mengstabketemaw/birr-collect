@@ -94,7 +94,7 @@ def test_name_and_amount_match_by_themselves_once(w):
 def test_unsure_credit_asks_and_learns_the_alias(w):
     a, b = w.customer("Selam Market"), w.customer("Hana Suk")
     ia, ib = w.invoice(a, 3000), w.invoice(b, 3000)
-    assert w.finco(3000, "Kidus Worku", "****1111") == "review"
+    assert w.finco(3000, "Samuel Worku", "****1111") == "review"
     q = w.owner_inbox()[-1]
     labels = [t for row in q.buttons for t, _ in row]
     assert labels == [f"Hana Suk · {ib}", f"Selam Market · {ia}", "Someone else", "Not a customer payment"]
@@ -103,13 +103,13 @@ def test_unsure_credit_asks_and_learns_the_alias(w):
     assert w.inv(ib)["status"] == "paid" and w.inv(ia)["status"] == "open"
     # The same payer needs no question next time.
     again = w.invoice(b, 1700)
-    assert w.finco(1700, "Kidus Worku", "****1111") == "applied" and w.inv(again)["status"] == "paid"
+    assert w.finco(1700, "Samuel Worku", "****1111") == "applied" and w.inv(again)["status"] == "paid"
 
 
 def test_someone_else_and_not_a_customer(w):
     a = w.customer("Selam Market")
     code = w.invoice(a, 3000)
-    w.finco(1234, "Kidus Worku")
+    w.finco(1234, "Samuel Worku")
     w.press("Someone else")
     w.press("Selam Market")
     assert w.inv(code)["balance"] == 300000 - 123400
@@ -140,7 +140,7 @@ def test_payer_name_arriving_later_answers_the_question(w):
 def test_undo_reopens_forgets_the_alias_and_asks_again(w):
     a, b = w.customer("Selam Market"), w.customer("Hana Suk")
     ia, ib = w.invoice(a, 3000), w.invoice(b, 3000)
-    w.finco(3000, "Kidus Worku")
+    w.finco(3000, "Samuel Worku")
     w.press("Selam Market")
     w.press("Undo")
     assert w.inv(ia)["status"] == "open" and w.all("select * from customer_aliases") == []

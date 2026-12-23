@@ -35,7 +35,7 @@ def test_demo_runs_from_photo_to_paid(db_url):
     lines = []
     Demo(TestClient(create_api(app)), s, parse=as_finco_would, say=lines.append).run(TODAY)
     out = "\n".join(lines)
-    assert out.count("[Approve]") == 1 and "I'll remember Kidus Worku" in out
+    assert out.count("[Approve]") == 1 and "I'll remember Samuel Worku" in out
     app.db.close()
 
 

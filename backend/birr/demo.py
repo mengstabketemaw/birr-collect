@@ -128,7 +128,7 @@ class Demo:
 
         self.scene("6. 3,000 birr from a stranger fits two invoices: the owner decides, once")
         self.clock(at(later, 11))
-        self.sms(telebirr("Kidus Worku", "1111", "3,000.00", "DLS1DEMO02", at(later, 11)))
+        self.sms(telebirr("Samuel Worku", "1111", "3,000.00", "DLS1DEMO02", at(later, 11)))
         self.tap("Meskel Cafe")
 
         self.scene("7. The dashboard")

@@ -68,7 +68,7 @@ CASES = [
     ("look-alikes: two names, but a known phone", telebirr("Dawit Tadesse", "9999", 6000, "DLL1AAAAA9"), "Dawit Tadesse Girma", "auto"),
     ("one letter off is another person", telebirr("Bekela Haile", "6060", 1500, "DLL1BBBBB1"), None, "ask"),
     ("a different father's name", telebirr("Bekele Hailu", "6061", 1500, "DLL1BBBBB2"), None, "ask"),
-    ("two invoices of 3,000, stranger's name", telebirr("Kidus Worku", "1111", 3000, "DLL1BBBBB3"), "Hana Suk", "ask"),
+    ("two invoices of 3,000, stranger's name", telebirr("Samuel Worku", "1111", 3000, "DLL1BBBBB3"), "Hana Suk", "ask"),
     ("two invoices of 3,000, name known", telebirr("Hana Bekele", "3414", 3000, "DLL1BBBBB4"), "Hana Suk", "auto"),
     ("payer learned from an earlier answer", cbe("Mahlet Kebede Tesfaye", "0366", 3000), "Meskel Cafe", "auto"),
     ("known digits, somebody else's name", cbe("Solomon Tsegaye Abate", "0366", 3000), None, "ask"),

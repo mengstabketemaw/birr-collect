@@ -133,8 +133,8 @@
     "outcome": "parsed",
     "row": {
       "deleted": 0,
-      "id": "5b023c82326eac5c",
-      "parsed": "{\"rule_id\":\"telebirr.transfer_in.person\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":300000,\"fee\":0,\"balance\":9066516,\"outstanding\":null,\"counterparty\":\"Kidus Worku\",\"counterparty_account\":\"****1111\",\"account\":null,\"reference\":\"DLL1BBBBB3\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
+      "id": "d9685407add50f6b",
+      "parsed": "{\"rule_id\":\"telebirr.transfer_in.person\",\"source\":\"telebirr\",\"kind\":\"transfer_in\",\"amount\":300000,\"fee\":0,\"balance\":9066516,\"outstanding\":null,\"counterparty\":\"Samuel Worku\",\"counterparty_account\":\"****1111\",\"account\":null,\"reference\":\"DLL1BBBBB3\",\"target_number\":null,\"description\":null,\"occurred_at\":\"2026-12-21T09:30:12+03:00\"}",
       "received_at": 1797834620000,
       "updated_at": 1797834620000
     }

@@ -49,9 +49,9 @@ def test_credit(w, n):
 def test_invoice_code_in_the_reference_is_decisive(w):
     seed(w)
     # No Ethiopian bank SMS shows the payer's note today, so this one isn't a recorded message.
-    assert w.finco(3000, "Kidus Worku", "****1111", description="for BC-1007") == "applied"
+    assert w.finco(3000, "Samuel Worku", "****1111", description="for BC-1007") == "applied"
     assert w.one("select i.code from allocations a join invoices i on i.id = a.invoice_id")["code"] == "BC-1007"
-    assert w.finco(100, "Kidus Worku", description="BC-1001 BC-1002") == "review", "two customers' codes"
+    assert w.finco(100, "Samuel Worku", description="BC-1001 BC-1002") == "review", "two customers' codes"
 
 
 def test_few_questions():
