@@ -37,6 +37,10 @@ def handle(app, update: dict) -> str:
         business = c.val("select route_owner_chat(%s)", chat)
         customer = None if business else c.one("select * from route_customer_chat(%s)", chat)
     if business:
+        if text.startswith("/start "):  # an invite they tried themselves, or their own used code: not for the model
+            app.messenger.send(chat, "This chat is already connected as the owner. An invite link is for your customer: "
+                                     "forward it to them, or open it in their Telegram account.")
+            return "owner"
         attachment = _file(app, m)
         if attachment == "unsupported":
             app.messenger.send(chat, "Please send a photo or a PDF under 10 MB.")
@@ -44,7 +48,7 @@ def handle(app, update: dict) -> str:
         owner.on_message(app, business, text, attachment)
         return "owner"
     if customer:
-        if text.strip() in ("/start", ""):
+        if text.strip() in ("/start", "") or text.startswith("/start "):
             return "ignored"
         agent.on_customer_message(app, customer["business_id"], customer["customer_id"], text)
         return "customer"

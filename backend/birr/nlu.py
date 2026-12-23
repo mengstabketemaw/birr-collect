@@ -115,15 +115,16 @@ def _dates(s: str, today: date) -> list[tuple[tuple[int, int], date]]:
         add(m, today + timedelta(days=n * (7 if re.match(_WEEK, m[2]) else 1)))
     for m in re.finditer(r"day after tomorrow|ከነገ ወዲያ|ከነገወዲያ|kenege ?wedi?ya|kenege ?wedia", s):
         add(m, today + timedelta(days=2))
-    for m in re.finditer(r"\btomorr?ow\b|ነገ|\b(?:le|be)?nege\b", s):
+    for m in re.finditer(r"\btomorr?ow\b|ነገ(?!ር)|\b(?:le|be)?nege\b", s):
         add(m, today + timedelta(days=1))
     for m in re.finditer(r"\btoday\b|\bnow\b|\bright away\b|ዛሬ|አሁን|\bzare\b|\bahun\b", s):
         add(m, today)
     for m in re.finditer(rf"(?:end of (?:the |this )?month|month end|(?:{_MONTH}) (?:መጨረሻ|mecheresha))", s):
         add(m, today.replace(day=monthrange(today.year, today.month)[1]))
     # Weekdays, with "next" in front or "after" around them.
+    # Only at the start of a word: "ደረሰኞች" (invoices) has "ሰኞ" (Monday) inside.
     for num, geez, latin in _WEEKDAYS:
-        pat = rf"(?P<nx>(?:{_NEXT}) )?(?P<af>\bafter )?(?:[በከለየ]?(?:{geez})|\b(?:be|ke|le|ye|b)?(?:{latin})\b)(?P<af2> ?(?:{_AFTER}))?"
+        pat = rf"(?P<nx>(?:{_NEXT}) )?(?P<af>\bafter )?(?:(?<!\w)(?:እስከ|[በከለየ])?(?:{geez})|\b(?:be|ke|le|ye|b)?(?:{latin})\b)(?P<af2> ?(?:{_AFTER}))?"
         for m in re.finditer(pat, s):
             d = today + timedelta(days=(num - today.weekday() - 1) % 7 + 1)
             if m["nx"] and d.isocalendar()[1] == today.isocalendar()[1]:

@@ -1,9 +1,11 @@
 """Replies, promises, plans, the guard and the outbound check."""
 
+from datetime import date
+
 import pytest
 from conftest import when
 
-from birr import facts, reply_suite, tools
+from birr import facts, nlu, reply_suite, tools
 from birr.llm import Call, Decision
 from birr.nlu import read_reply
 
@@ -258,6 +260,34 @@ def test_connecting_by_link(w):
     w._update({"message": {"chat": {"id": 778, "type": "private"}, "text": f"/start {code}"}})
     assert w.one("select telegram_chat_id from customers where id = %s", u)["telegram_chat_id"] == 777, "a code can't move a customer to another chat"
     assert w._update({"message": {"chat": {"id": 779, "type": "private"}, "text": "hi"}}) == "unknown chat"
+
+
+@pytest.mark.parametrize("lang", ["en", "am", "am-latn"])
+def test_connecting_welcomes_in_every_language(w, lang):
+    u = w.customer(chat=False, lang=lang)
+    code = w.one("select link_code from customers where id = %s", u)["link_code"]
+    assert w._update({"message": {"chat": {"id": 777, "type": "private"}, "text": f"/start {code}"}}) == "customer connected"
+    assert w.one("select status from interactions where customer_id = %s and kind = 'welcome'", u)["status"] == "sent"
+
+
+def test_days_inside_other_amharic_words_are_not_dates():
+    today = date(2026, 12, 23)
+    for text in ("ደረሰኞች", "የደረሰኞች", "ነገር ግን"):
+        assert nlu.resolve_date(text, today) is None, text
+    for text, day in (("ሰኞ", 28), ("በሰኞ", 28), ("እስከ ሰኞ", 28), ("እስከሰኞ", 28), ("ማክሰኞ", 29), ("ከነገ", 24), ("ነገ እከፍላለሁ", 24)):
+        assert nlu.resolve_date(text, today) == date(2026, 12, day), text
+
+
+def test_owner_opening_an_invite_is_told_whose_it_is(w):
+    u = w.customer(chat=False)
+    code = w.one("select link_code from customers where id = %s", u)["link_code"]
+    owner_chat = w.one("select owner_chat_id from businesses")["owner_chat_id"]
+    start = {"text": f"/start {code}"}
+    assert w._update({"message": {"chat": {"id": owner_chat, "type": "private"}, **start}}) == "owner"
+    assert "for your customer" in w.owner_inbox()[-1].text
+    assert w.one("select telegram_chat_id from customers where id = %s", u)["telegram_chat_id"] is None
+    assert w._update({"message": {"chat": {"id": 777, "type": "private"}, **start}}) == "customer connected", "the invite still works"
+    assert w._update({"message": {"chat": {"id": 777, "type": "private"}, **start}}) == "ignored", "tapping it again does nothing"
 
 
 def test_customer_cannot_press_owner_buttons(w):
