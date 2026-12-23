@@ -8,8 +8,9 @@ arrives and tells the owner what to expect.
 Code decides money and timing. The model only reads messages and words replies,
 and its text is checked against the ledger before it is sent.
 
-[Watch the demo](demo/birr-collect-demo.mp4) (73 seconds, long waits cut) or see
-the [screenshots](demo). Real Gemini; test phones stand in for Telegram.
+[Watch the demo](demo/birr-collect-demo.mp4) (94 seconds, AI voice-over, long
+waits cut) or see the [screenshots](demo). Real Gemini; test phones stand in for
+Telegram, and the payments are simulated.
 
 ## Run it on this computer
 
